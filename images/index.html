@@ -1,0 +1,327 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Shardeum Freelance Escrow (Demo)</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    :root {
+      --primary-color: #6a0dad; /* Purple */
+      --primary-color-light: #8a2be2; /* Lighter Purple for hover */
+      --background-color: #f4f4f9;
+      --card-background: #ffffff;
+      --text-color: #333333;
+      --subtle-text-color: #555;
+      --border-color: #e0e0e0;
+      --success-color: #28a745;
+      --error-color: #dc3545;
+      --success-bg: #e9f7ef;
+      --error-bg: #fdf2f2;
+      --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 2rem;
+      background-color: var(--background-color);
+      color: var(--text-color);
+      line-height: 1.6;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    h2 {
+      color: var(--primary-color);
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    h3 {
+      border-bottom: 2px solid var(--primary-color);
+      padding-bottom: 0.5rem;
+      margin-top: 0;
+      margin-bottom: 1.5rem;
+      color: var(--primary-color);
+      font-size: 1.25rem;
+    }
+
+    section {
+      padding: 1.5rem 2rem;
+      border: none;
+      border-radius: 12px;
+      margin-bottom: 1.5rem;
+      background-color: var(--card-background);
+      box-shadow: var(--shadow);
+      transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+    }
+
+    section:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+    }
+
+    label {
+      display: block;
+      margin-bottom: 1rem;
+      color: var(--subtle-text-color);
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    input {
+      margin-left: 0;
+      display: block;
+      width: 100%;
+      padding: 0.75rem;
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      box-sizing: border-box;
+      margin-top: 0.5rem;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      font-size: 1rem;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 3px rgba(106, 13, 173, 0.15);
+    }
+
+    button {
+      background-color: var(--primary-color);
+      color: white;
+      border: none;
+      padding: 0.8rem 1.6rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: background-color 0.2s ease-in-out, transform 0.1s ease;
+      margin-top: 0.5rem;
+      margin-right: 0.5rem;
+    }
+
+    button:hover {
+      background-color: var(--primary-color-light);
+      transform: translateY(-2px);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    #connect-section {
+        text-align: center;
+        padding: 2rem;
+    }
+
+    /* Output styling */
+    .output-area {
+      margin-top: 1rem;
+      padding: 1rem;
+      border-radius: 6px;
+      word-wrap: break-word;
+      white-space: pre-wrap;
+      font-family: 'SF Mono', 'Consolas', 'Menlo', monospace;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      border-left: 5px solid transparent;
+    }
+
+    .output-area.success {
+      background-color: var(--success-bg);
+      color: var(--success-color);
+      border-left-color: var(--success-color);
+    }
+
+    .output-area.error {
+      background-color: var(--error-bg);
+      color: var(--error-color);
+      border-left-color: var(--error-color);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h2>Shardeum Escrow</h2>
+  </header>
+
+  <div id="connect-section">
+    <p>Please connect your wallet to use the dApp.</p>
+    <button id="btnConnect">Connect Wallet</button>
+    <div id="connectOut"></div>
+  </div>
+
+  <main id="dapp-container" style="display: none;">
+    <section>
+      <h3>Create Deal</h3>
+      <label>Freelancer Address <input id="freelancer" size="60" placeholder="0x..."></label>
+      <label>Amount (SHM) <input id="amount" type="number" step="0.0001" placeholder="e.g., 100"></label>
+      <label>Deadline (unix, 0=no deadline) <input id="deadline" type="number" value="0"></label>
+      <label>Meta <input id="meta" size="60" placeholder="Job #123 / project details link"></label>
+      <button id="btnCreate">Create</button>
+      <div id="createOut" class="output-area"></div>
+    </section>
+
+    <section>
+      <h3>Fund Deal</h3>
+      <label>Deal ID <input id="fundId" type="number" placeholder="e.g., 1"></label>
+      <label>Value (SHM) <input id="fundValue" type="number" step="0.0001" placeholder="e.g., 100"></label>
+      <button id="btnFund">Fund</button>
+      <div id="fundOut" class="output-area"></div>
+    </section>
+
+    <section>
+      <h3>Release / Cancel / Refund</h3>
+      <label>Deal ID <input id="actId" type="number" placeholder="e.g., 1"></label>
+      <button id="btnRelease">Release</button>
+      <button id="btnCancel">Cancel</button>
+      <button id="btnRefund">Refund After Deadline</button>
+      <div id="actOut" class="output-area"></div>
+    </section>
+
+    <section>
+      <h3>Read Deal</h3>
+      <label>Deal ID <input id="readId" type="number" placeholder="e.g., 1"></label>
+      <button id="btnRead">Read</button>
+      <pre id="readOut" class="output-area"></pre>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/ethers@5.7.2/dist/ethers.umd.min.js"></script>
+  <script>
+    const CONTRACT_ADDRESS = "CONTRACT_ADDRESS_HERE";
+    const ABI = ABI_HERE; // paste ABI JSON array
+
+    let provider, signer, contract;
+    const $ = id => document.getElementById(id);
+
+    // Helper to set output message with status
+    const setOutput = (el, message, isError = false) => {
+        el.textContent = message;
+        el.className = 'output-area'; // Reset classes
+        if (message) {
+            el.classList.add(isError ? 'error' : 'success');
+        }
+    };
+
+    async function connect() {
+      const connectOut = $("connectOut");
+      if (!window.ethereum) {
+        setOutput(connectOut, "MetaMask is not installed. Please install it to use this dApp.", true);
+        return;
+      }
+      try {
+        await ethereum.request({ method: 'eth_requestAccounts' });
+        provider = new ethers.providers.Web3Provider(window.ethereum);
+        signer = provider.getSigner();
+        contract = new ethers.Contract(CONTRACT_ADDRESS, ABI, signer);
+
+        $("connect-section").style.display = 'none';
+        $("dapp-container").style.display = 'block';
+      } catch (e) {
+        setOutput(connectOut, `Connection failed: ${e.message}`, true);
+      }
+    }
+    
+    $("btnConnect").onclick = connect;
+
+    $("btnCreate").onclick = async () => {
+      const out = $("createOut");
+      try {
+        const freelancer = $("freelancer").value;
+        const amount = $("amount").value;
+        if (!freelancer || !amount) {
+          setOutput(out, "Freelancer and Amount are required.", true);
+          return;
+        }
+        setOutput(out, "Sending transaction...");
+        const tx = await contract.createDeal(
+          freelancer,
+          ethers.utils.parseEther(amount.toString()),
+          Number($("deadline").value || "0"),
+          $("meta").value || ""
+        );
+        setOutput(out, `Transaction sent: ${tx.hash}. Waiting for confirmation...`);
+        const r = await tx.wait();
+        const evt = r.events.find(e => e.event === "DealCreated");
+        const dealId = evt ? evt.args.id.toString() : "N/A (check explorer)";
+        setOutput(out, `Deal Created! Tx: ${r.transactionHash}\nDeal ID: ${dealId}`);
+      } catch (e) { setOutput(out, e.message, true); }
+    };
+
+    $("btnFund").onclick = async () => {
+      const out = $("fundOut");
+      try {
+        const id = $("fundId").value;
+        const fundValue = $("fundValue").value;
+        if (!id || !fundValue) {
+          setOutput(out, "Deal ID and Value are required.", true);
+          return;
+        }
+        setOutput(out, "Sending funds...");
+        const value = ethers.utils.parseEther(fundValue.toString());
+        const tx = await contract.fund(Number(id), { value });
+        setOutput(out, `Transaction sent: ${tx.hash}. Waiting for confirmation...`);
+        await tx.wait();
+        setOutput(out, "Funded successfully!");
+      } catch (e) { setOutput(out, e.message, true); }
+    };
+
+    // Refactored helper for actions
+    const performAction = async (actionFn, successMsg) => {
+      const out = $("actOut");
+      const id = $("actId").value;
+      if (!id) {
+        setOutput(out, "Deal ID is required.", true);
+        return;
+      }
+      try {
+        setOutput(out, "Sending transaction...");
+        const tx = await actionFn(Number(id));
+        setOutput(out, `Transaction sent: ${tx.hash}. Waiting for confirmation...`);
+        await tx.wait();
+        setOutput(out, successMsg);
+      } catch (e) { setOutput(out, e.message, true); }
+    };
+
+    $("btnRelease").onclick = () => performAction(contract.release, "Deal released successfully.");
+    $("btnCancel").onclick = () => performAction(contract.cancel, "Deal cancelled successfully.");
+    $("btnRefund").onclick = () => performAction(contract.refundAfterDeadline, "Refund successful.");
+
+    $("btnRead").onclick = async () => {
+      const out = $("readOut");
+      const id = $("readId").value;
+      if (!id) {
+        setOutput(out, "Deal ID is required.", true);
+        return;
+      }
+      try {
+        setOutput(out, "Reading deal data...");
+        const d = await contract.getDeal(Number(id));
+        const deadlineTimestamp = Number(d.deadline);
+        const deadlineString = deadlineTimestamp === 0
+          ? "No deadline"
+          : new Date(deadlineTimestamp * 1000).toLocaleString();
+
+        const dealData = {
+          client: d.client,
+          freelancer: d.freelancer,
+          amountWei: d.amount.toString(),
+          deadline: deadlineString,
+          status: d.status, // You might want to map this to a string e.g., {0: "Created", 1: "Funded", ...}
+          meta: d.meta,
+          fundedWei: d.funded.toString()
+        };
+        setOutput(out, JSON.stringify(dealData, null, 2));
+      } catch (e) { setOutput(out, e.message, true); }
+    };
+  </script>
+</body>
+</html>

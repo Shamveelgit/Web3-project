@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EscrowFreelance | Secure Payments for Freelancers</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #6b46c1 0%, #4299e1 100%);
+        }
+        .deal-card {
+            transition: all 0.3s ease;
+        }
+        .deal-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        .step-icon {
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            background: linear-gradient(135deg, #6b46c1 0%, #4299e1 100%);
+            color: white;
+            font-size: 24px;
+        }
+    </style>
+</head>
+<body class="font-sans bg-gray-50">
+    <!-- Header/Navbar -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 flex items-center">
+                        <i class="fas fa-handshake text-indigo-600 text-2xl mr-2"></i>
+                        <span class="text-xl font-bold text-gray-900">Escrow Freelance</span>
+                    </div>
+                    
+                </div>
+                <div class="hidden sm:ml-6 sm:flex sm:items-center">
+                    <button id="connectWallet" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-md text-sm font-medium flex items-center">
+                        <i class="fab fa-ethereum mr-2 capitalize"></i> Create Deal
+                    </button>
+                    <div class="ml-4 relative flex-shrink-0">
+                        <div class="rounded-full bg-gray-200 h-8 w-8 flex items-center justify-center cursor-pointer">
+                            <i class="fas fa-user text-gray-600"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="-mr-2 flex items-center sm:hidden">
+                    <button type="button" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-indigo-500" aria-controls="mobile-menu" aria-expanded="false">
+                        <span class="sr-only">Open main menu</span>
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Mobile menu -->
+        <div class="sm:hidden hidden" id="mobile-menu">
+            <div class="pt-2 pb-3 space-y-1">
+                <a href="#" class="bg-indigo-50 border-indigo-500 text-indigo-700 block pl-3 pr-4 py-2 border-l-4 text-base font-medium">Browse Jobs</a>
+                <a href="#" class="border-transparent text-gray-500 hover:bg-gray-50 hover:border-gray-300 hover:text-gray-700 block pl-3 pr-4 py-2 border-l-4 text-base font-medium">Post Job</a>
+                <a href="#" class="border-transparent text-gray-500 hover:bg-gray-50 hover:border-gray-300 hover:text-gray-700 block pl-3 pr-4 py-2 border-l-4 text-base font-medium">Create a deal</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <div class="gradient-bg text-white">
+        <div class="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
+            <div class="lg:grid lg:grid-cols-2 lg:gap-8 items-center">
+                <div class="mb-8 lg:mb-0">
+                    <h1 class="text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl mb-4">
+                        Work Securely, Get Paid Instantly
+                    </h1>
+                    <p class="text-xl text-indigo-100 max-w-3xl">
+                        EscrowFreelance protects both clients and freelancers with secure escrow payments on the blockchain.
+                    </p>
+                    <div class="mt-8">
+                        <button class="bg-white text-indigo-600 px-6 py-3 rounded-md text-lg font-medium hover:bg-gray-100 transition duration-150">
+                            Post a Job <i class="fas fa-arrow-right ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="relative">
+                    <div class="bg-white rounded-xl shadow-xl p-6 text-gray-800">
+                        <h3 class="text-lg font-medium mb-4">How Escrow Works</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-start">
+                                <div class="flex-shrink-0 bg-indigo-100 rounded-full p-2">
+                                    <i class="fas fa-file-contract text-indigo-600"></i>
+                                </div>
+                                <div class="ml-3">
+                                    <p class="text-sm font-medium">Client creates job and funds escrow</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="flex-shrink-0 bg-indigo-100 rounded-full p-2">
+                                    <i class="fas fa-tasks text-indigo-600"></i>
+                                </div>
+                                <div class="ml-3">
+                                    <p class="text-sm font-medium">Freelancer completes the work</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="flex-shrink-0 bg-indigo-100 rounded-full p-2">
+                                    <i class="fas fa-lock-open text-indigo-600"></i>
+                                </div>
+                                <div class="ml-3">
+                                    <p class="text-sm font-medium">Client releases payment or gets refund</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- How It Works Section -->
+    <div class="py-12 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-extrabold text-gray-900 sm:text-4xl">
+                    How It Works
+                </h2>
+                <p class="mt-4 max-w-2xl text-xl text-gray-500 mx-auto">
+                    Simple, secure, and transparent process for both clients and freelancers
+                </p>
+            </div>
+            <div class="mt-10">
+                <div class="grid grid-cols-1 gap-8 sm:grid-cols-3 lg:gap-16">
+                    <div class="pt-6">
+                        <div class="flow-root bg-gray-50 rounded-lg px-6 pb-8 h-full">
+                            <div class="-mt-6">
+                                <div class="step-icon">
+                                    <i class="fas fa-file-alt"></i>
+                                </div>
+                                <h3 class="mt-8 text-lg font-medium text-gray-900 text-center">1. Post Job</h3>
+                                <p class="mt-5 text-base text-gray-500 text-center">
+                                    Client creates a job and sets freelancer + amount. Funds are locked in escrow.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="pt-6">
+                        <div class="flow-root bg-gray-50 rounded-lg px-6 pb-8 h-full">
+                            <div class="-mt-6">
+                                <div class="step-icon">
+                                    <i class="fas fa-tasks"></i>
+                                </div>
+                                <h3 class="mt-8 text-lg font-medium text-gray-900 text-center">2. Work Done</h3>
+                                <p class="mt-5 text-base text-gray-500 text-center">
+                                    Freelancer completes the task and submits work for client review.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="pt-6">
+                        <div class="flow-root bg-gray-50 rounded-lg px-6 pb-8 h-full">
+                            <div class="-mt-6">
+                                <div class="step-icon">
+                                    <i class="fas fa-lock-open"></i>
+                                </div>
+                                <h3 class="mt-8 text-lg font-medium text-gray-900 text-center">3. Get Paid</h3>
+                                <p class="mt-5 text-base text-gray-500 text-center">
+                                    Client releases funds from escrow or gets refund after deadline.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Action Section -->
+    <div class="py-12 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="lg:grid lg:grid-cols-3 lg:gap-8">
+                <!-- Create Deal Form -->
+                <!-- <div class="mb-8 lg:mb-0">
+                    <div class="bg-white shadow rounded-lg p-6 deal-card">
+                        <h3 class="text-lg font-medium text-gray-900 mb-4 flex items-center">
+                            <i class="fas fa-plus-circle text-indigo-600 mr-2"></i> Create Deal
+                        </h3>
+                        <form>
+                            <div class="mb-4">
+                                <label for="freelancerAddress" class="block text-sm font-medium text-gray-700 mb-1">Freelancer Address</label>
+                                <input type="text" id="freelancerAddress" class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500" placeholder="0x...">
+                            </div>
+                            <div class="mb-4">
+                                <label for="amount" class="block text-sm font-medium text-gray-700 mb-1">Amount (SHM)</label>
+                                <input type="number" id="amount" class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500" placeholder="0.00">
+                            </div>
+                            <div class="mb-4">
+                                <label for="deadline" class="block text-sm font-medium text-gray-700 mb-1">Deadline (optional)</label>
+                                <input type="date" id="deadline" class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500">
+                            </div>
+                            <div class="mb-4">
+                                <label for="description" class="block text-sm font-medium text-gray-700 mb-1">Job Description</label>
+                                <textarea id="description" rows="3" class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"></textarea>
+                            </div>
+                            <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                                Create Deal
+                            </button>
+                        </form>
+                    </div>
+                </div> -->
+
+                <!-- Fund Deal Form -->
+                <!-- <div class="mb-8 lg:mb-0">
+                    <div class="bg-white shadow rounded-lg p-6 deal-card">
+                        <h3 class="text-lg font-medium text-gray-900 mb-4 flex items-center">
+                            <i class="fas fa-wallet text-indigo-600 mr-2"></i> Fund Deal
+                        </h3>
+                        <form>
+                            <div class="mb-4">
+                                <label for="fundDealId" class="block text-sm font-medium text-gray-700 mb-1">Deal ID</label>
+                                <input type="text" id="fundDealId" class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500" placeholder="Enter deal ID">
+                            </div>
+                            <div class="mb-4">
+                                <label for="fundAmount" class="block text-sm font-medium text-gray-700 mb-1">Amount to Fund (SHM)</label>
+                                <input type="number" id="fundAmount" class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500" placeholder="0.00">
+                            </div>
+                            <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                                Fund Deal
+                            </button>
+                        </form>
+                    </div>
+                </div> -->
+
+                <!-- Release/Refund Section -->
+                <!-- <div>
+                    <div class="bg-white shadow rounded-lg p-6 deal-card">
+                        <h3 class="text-lg font-medium text-gray-900 mb-4 flex items-center">
+                            <i class="fas fa-hand-holding-usd text-indigo-600 mr-2"></i> Manage Deal
+                        </h3>
+                        <form>
+                            <div class="mb-4">
+                                <label for="manageDealId" class="block text-sm font-medium text-gray-700 mb-1">Deal ID</label>
+                                <input type="text" id="manageDealId" class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500" placeholder="Enter deal ID">
+                            </div>
+                            <div class="grid grid-cols-2 gap-3 mb-4">
+                                <button type="button" class="bg-green-600 hover:bg-green-700 text-white py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500">
+                                    Release
+                                </button>
+                                <button type="button" class="bg-red-600 hover:bg-red-700 text-white py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500">
+                                    Cancel
+                                </button>
+                            </div>
+                            <button type="button" class="w-full bg-gray-600 hover:bg-gray-700 text-white py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500">
+                                Refund
+                            </button>
+                        </form>
+                    </div>
+                </div> -->
+            </div>
+
+            <!-- Read Deal Section -->
+            <div class="mt-8">
+                <div class="bg-white shadow rounded-lg p-6">
+                    <h3 class="text-lg font-medium text-gray-900 mb-4 flex items-center">
+                        <i class="fas fa-search text-indigo-600 mr-2"></i> Check Deal Status
+                    </h3>
+                    <form class="flex">
+                        <input type="text" id="checkDealId" class="flex-grow px-3 py-2 border border-gray-300 rounded-l-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500" placeholder="Enter deal ID">
+                        <button type="submit" class="bg-indigo-600 hover:bg-indigo-700 text-white py-2 px-4 border border-transparent rounded-r-md shadow-sm text-sm font-medium focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                            Check
+                        </button>
+                    </form>
+                    <div id="dealStatus" class="mt-4 hidden">
+                        <div class="border-t border-gray-200 pt-4">
+                            <dl class="grid grid-cols-1 gap-x-4 gap-y-4 sm:grid-cols-2">
+                                <div class="sm:col-span-1">
+                                    <dt class="text-sm font-medium text-gray-500">Status</dt>
+                                    <dd class="mt-1 text-sm text-gray-900">Funded</dd>
+                                </div>
+                                <div class="sm:col-span-1">
+                                    <dt class="text-sm font-medium text-gray-500">Amount</dt>
+                                    <dd class="mt-1 text-sm text-gray-900">500 SHM</dd>
+                                </div>
+                                <div class="sm:col-span-1">
+                                    <dt class="text-sm font-medium text-gray-500">Client</dt>
+                                    <dd class="mt-1 text-sm text-gray-900 truncate">0x71C7...3eF5</dd>
+                                </div>
+                                <div class="sm:col-span-1">
+                                    <dt class="text-sm font-medium text-gray-500">Freelancer</dt>
+                                    <dd class="mt-1 text-sm text-gray-900 truncate">0x89a2...7bC1</dd>
+                                </div>
+                                <div class="sm:col-span-1">
+                                    <dt class="text-sm font-medium text-gray-500">Deadline</dt>
+                                    <dd class="mt-1 text-sm text-gray-900">2023-12-31</dd>
+                                </div>
+                                <div class="sm:col-span-1">
+                                    <dt class="text-sm font-medium text-gray-500">Description</dt>
+                                    <dd class="mt-1 text-sm text-gray-900">Website redesign</dd>
+                                </div>
+                            </dl>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Job Categories Section -->
+    <div class="py-12 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-extrabold text-gray-900 sm:text-4xl">
+                    Popular Job Categories
+                </h2>
+                <p class="mt-4 max-w-2xl text-xl text-gray-500 mx-auto">
+                    Find the perfect freelancer for your project
+                </p>
+            </div>
+            <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+                <div class="bg-indigo-50 rounded-lg shadow-sm overflow-hidden">
+                    <div class="p-6">
+                        <div class="flex items-center">
+                            <div class="flex-shrink-0 bg-indigo-100 rounded-md p-3">
+                                <i class="fas fa-paint-brush text-indigo-600 text-xl"></i>
+                            </div>
+                            <div class="ml-5 w-0 flex-1">
+                                <h3 class="text-lg font-medium text-gray-900">Design</h3>
+                                <p class="mt-1 text-sm text-gray-500">UI/UX, Graphic Design, Illustration</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-indigo-50 rounded-lg shadow-sm overflow-hidden">
+                    <div class="p-6">
+                        <div class="flex items-center">
+                            <div class="flex-shrink-0 bg-indigo-100 rounded-md p-3">
+                                <i class="fas fa-code text-indigo-600 text-xl"></i>
+                            </div>
+                            <div class="ml-5 w-0 flex-1">
+                                <h3 class="text-lg font-medium text-gray-900">Development</h3>
+                                <p class="mt-1 text-sm text-gray-500">Web, Mobile, Blockchain, Smart Contracts</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-indigo-50 rounded-lg shadow-sm overflow-hidden">
+                    <div class="p-6">
+                        <div class="flex items-center">
+                            <div class="flex-shrink-0 bg-indigo-100 rounded-md p-3">
+                                <i class="fas fa-pen-fancy text-indigo-600 text-xl"></i>
+                            </div>
+                            <div class="ml-5 w-0 flex-1">
+                                <h3 class="text-lg font-medium text-gray-900">Writing</h3>
+                                <p class="mt-1 text-sm text-gray-500">Content, Copywriting, Technical Writing</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-indigo-50 rounded-lg shadow-sm overflow-hidden">
+                    <div class="p-6">
+                        <div class="flex items-center">
+                            <div class="flex-shrink-0 bg-indigo-100 rounded-md p-3">
+                                <i class="fas fa-bullhorn text-indigo-600 text-xl"></i>
+                            </div>
+                            <div class="ml-5 w-0 flex-1">
+                                <h3 class="text-lg font-medium text-gray-900">Marketing</h3>
+                                <p class="mt-1 text-sm text-gray-500">Social Media, SEO, Growth Hacking</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800">
+        <div class="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                <div class="col-span-2">
+                    <h3 class="text-white text-lg font-semibold mb-4 flex items-center">
+                        <i class="fas fa-handshake text-indigo-400 mr-2"></i> EscrowFreelance
+                    </h3>
+                    <p class="text-gray-300 text-sm">
+                        Secure escrow payments for freelancers and clients on the blockchain. Work with confidence and get paid instantly.
+                    </p>
+                    <div class="mt-4 flex space-x-6">
+                        <a href="#" class="text-gray-400 hover:text-white">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white">
+                            <i class="fab fa-github"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white">
+                            <i class="fab fa-discord"></i>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-white text-sm font-semibold tracking-wider uppercase mb-4">Company</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-300 hover:text-white text-sm">About</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white text-sm">Blog</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white text-sm">Careers</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-white text-sm font-semibold tracking-wider uppercase mb-4">Legal</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-300 hover:text-white text-sm">Privacy</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white text-sm">Terms</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white text-sm">Cookie Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="mt-8 border-t border-gray-700 pt-8 flex justify-between">
+                <p class="text-gray-400 text-sm">
+                    &copy; 2025 Escrow. All rights reserved.
+                </p>
+                <p class="text-gray-400 text-sm">
+                    Built for Shardeum Hackathon
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.querySelector('[aria-controls="mobile-menu"]').addEventListener('click', function() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+
+        // Connect wallet button
+        document.getElementById('connectWallet').addEventListener('click', function() {
+            //alert('Connecting to MetaMask...');
+            // In a real app, you would connect to MetaMask here
+        });
+
+        // Check deal status
+        document.querySelector('form.flex').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const dealStatus = document.getElementById('dealStatus');
+            dealStatus.classList.remove('hidden');
+        });
+    </script>
+</body>
+</html>

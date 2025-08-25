@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Escrow | Secure Payments for Freelancers</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #6b46c1 0%, #4299e1 100%);
+        }
+
+        .deal-card {
+            transition: all 0.3s ease;
+        }
+
+        .deal-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .step-icon {
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            background: linear-gradient(135deg, #6b46c1 0%, #4299e1 100%);
+            color: white;
+            font-size: 24px;
+        }
+    </style>
+</head>
+
+<body class="font-sans bg-gray-50">
+    <!-- Header/Navbar -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 flex items-center">
+                        <i class="fas fa-handshake text-indigo-600 text-2xl mr-2"></i>
+                        <span class="text-xl font-bold text-gray-900">Escrow Secure</span>
+                    </div>
+                    <div class="hidden sm:ml-6 sm:flex sm:space-x-8">
+
+                    </div>
+                </div>
+                <div class="hidden sm:ml-6 sm:flex sm:items-center">
+                    <button id="connectWallet"
+                        class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-md text-sm font-medium flex items-center">
+                        <i class="fab fa-ethereum mr-2"></i> Connect Wallet
+                    </button>
+                    <div class="ml-4 relative flex-shrink-0">
+                        <div class="rounded-full bg-gray-200 h-8 w-8 flex items-center justify-center cursor-pointer">
+                            <i class="fas fa-user text-gray-600"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="-mr-2 flex items-center sm:hidden">
+                    <button type="button"
+                        class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-indigo-500"
+                        aria-controls="mobile-menu" aria-expanded="false">
+                        <span class="sr-only">Open main menu</span>
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Mobile menu -->
+        <div class="sm:hidden hidden" id="mobile-menu">
+            <div class="pt-2 pb-3 space-y-1">
+                <a href="#"
+                    class="bg-indigo-50 border-indigo-500 text-indigo-700 block pl-3 pr-4 py-2 border-l-4 text-base font-medium">Browse
+                    Jobs</a>
+                <a href="#"
+                    class="border-transparent text-gray-500 hover:bg-gray-50 hover:border-gray-300 hover:text-gray-700 block pl-3 pr-4 py-2 border-l-4 text-base font-medium">Post
+                    Job</a>
+                <a href="#"
+                    class="border-transparent text-gray-500 hover:bg-gray-50 hover:border-gray-300 hover:text-gray-700 block pl-3 pr-4 py-2 border-l-4 text-base font-medium">Connect
+                    Wallet</a>
+            </div>
+        </div>
+    </header>
+
+
+    <!-- Main Action Section -->
+    <div class="py-12 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="lg:grid lg:grid-cols-3 lg:gap-8">
+                <!-- Create Deal Form -->
+                <div class="mb-8 lg:mb-0">
+                    <div class="bg-white shadow rounded-lg p-6 deal-card">
+                        <h3 class="text-lg font-medium text-gray-900 mb-4 flex items-center">
+                            <i class="fas fa-plus-circle text-indigo-600 mr-2"></i> Create Deal
+                        </h3>
+                        <form id="createDealForm">
+                            <div class="mb-4">
+                                <label for="freelancerAddress"
+                                    class="block text-sm font-medium text-gray-700 mb-1">Freelancer Address</label>
+                                <input type="text" id="freelancerAddress"
+                                    class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"
+                                    placeholder="0x...">
+                            </div>
+                            <div class="mb-4">
+                                <label for="amount" class="block text-sm font-medium text-gray-700 mb-1">Amount
+                                    (SHM)</label>
+                                <input type="number" id="amount"
+                                    class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"
+                                    placeholder="0.00">
+                            </div>
+                            <div class="mb-4">
+                                <label for="deadline" class="block text-sm font-medium text-gray-700 mb-1">Deadline
+                                    (optional)</label>
+                                <input type="date" id="deadline"
+                                    class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500">
+                            </div>
+                            <div class="mb-4">
+                                <label for="description" class="block text-sm font-medium text-gray-700 mb-1">Job
+                                    Description</label>
+                                <textarea id="description" rows="3"
+                                    class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"></textarea>
+                            </div>
+                            <button type="submit"
+                                class="w-full bg-indigo-600 hover:bg-indigo-700 text-white py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                                Create Deal
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Fund Deal Form -->
+                <div class="mb-8 lg:mb-0">
+                    <div class="bg-white shadow rounded-lg p-6 deal-card">
+                        <h3 class="text-lg font-medium text-gray-900 mb-4 flex items-center">
+                            <i class="fas fa-wallet text-indigo-600 mr-2"></i> Fund Deal
+                        </h3>
+                        <form id="fundDealForm">
+                            <div class="mb-4">
+                                <label for="fundDealId" class="block text-sm font-medium text-gray-700 mb-1">Deal
+                                    ID</label>
+                                <input type="text" id="fundDealId"
+                                    class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"
+                                    placeholder="Enter deal ID">
+                            </div>
+                            <div class="mb-4">
+                                <label for="fundAmount" class="block text-sm font-medium text-gray-700 mb-1">Amount to
+                                    Fund (SHM)</label>
+                                <input type="number" id="fundAmount"
+                                    class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"
+                                    placeholder="0.00">
+                            </div>
+                            <button type="submit"
+                                class="w-full bg-indigo-600 hover:bg-indigo-700 text-white py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                                Fund Deal
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Release/Refund Section -->
+                <div>
+                    <div class="bg-white shadow rounded-lg p-6 deal-card">
+                        <h3 class="text-lg font-medium text-gray-900 mb-4 flex items-center">
+                            <i class="fas fa-hand-holding-usd text-indigo-600 mr-2"></i> Manage Deal
+                        </h3>
+                        <form id="manageDealForm">
+                            <div class="mb-4">
+                                <label for="manageDealId" class="block text-sm font-medium text-gray-700 mb-1">Deal
+                                    ID</label>
+                                <input type="text" id="manageDealId"
+                                    class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"
+                                    placeholder="Enter deal ID">
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <button type="button" id="completeBtn"
+                                    class="w-full bg-blue-600 hover:bg-blue-700 text-white py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                                    Complete Job (Freelancer)
+                                </button>
+                                <button type="button" id="releaseBtn"
+                                    class="w-full bg-green-600 hover:bg-green-700 text-white py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500">
+                                    Release Payment (Client)
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Read Deal Section -->
+            <div class="mt-8">
+                <div class="bg-white shadow rounded-lg p-6">
+                    <h3 class="text-lg font-medium text-gray-900 mb-4 flex items-center">
+                        <i class="fas fa-search text-indigo-600 mr-2"></i> Check Deal Status
+                    </h3>
+                    <form id="checkDealForm" class="flex">
+                        <input type="text" id="checkDealId"
+                            class="flex-grow px-3 py-2 border border-gray-300 rounded-l-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"
+                            placeholder="Enter deal ID">
+                        <button type="submit"
+                            class="bg-indigo-600 hover:bg-indigo-700 text-white py-2 px-4 border border-transparent rounded-r-md shadow-sm text-sm font-medium focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                            Check
+                        </button>
+                    </form>
+                    <div id="dealStatus" class="mt-4 hidden">
+                        <div class="border-t border-gray-200 pt-4">
+                            <dl class="grid grid-cols-1 gap-x-4 gap-y-4 sm:grid-cols-2">
+                                <div class="sm:col-span-1">
+                                    <dt class="text-sm font-medium text-gray-500">Status</dt>
+                                    <dd id="dealStatusValue" class="mt-1 text-sm text-gray-900">-</dd>
+                                </div>
+                                <div class="sm:col-span-1">
+                                    <dt class="text-sm font-medium text-gray-500">Amount</dt>
+                                    <dd id="dealAmountValue" class="mt-1 text-sm text-gray-900">-</dd>
+                                </div>
+                                <div class="sm:col-span-1">
+                                    <dt class="text-sm font-medium text-gray-500">Client</dt>
+                                    <dd id="dealClientValue" class="mt-1 text-sm text-gray-900 truncate">-</dd>
+                                </div>
+                                <div class="sm:col-span-1">
+                                    <dt class="text-sm font-medium text-gray-500">Freelancer</dt>
+                                    <dd id="dealFreelancerValue" class="mt-1 text-sm text-gray-900 truncate">-</dd>
+                                </div>
+                                <div class="sm:col-span-1">
+                                    <dt class="text-sm font-medium text-gray-500">Deadline</dt>
+                                    <dd id="dealDeadlineValue" class="mt-1 text-sm text-gray-900">-</dd>
+                                </div>
+                                <div class="sm:col-span-1">
+                                    <dt class="text-sm font-medium text-gray-500">Description</dt>
+                                    <dd id="dealDescriptionValue" class="mt-1 text-sm text-gray-900">-</dd>
+                                </div>
+                            </dl>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+    <!-- Footer -->
+    <footer class="bg-gray-800">
+        <div class="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                <div class="col-span-2">
+                    <h3 class="text-white text-lg font-semibold mb-4 flex items-center">
+                        <i class="fas fa-handshake text-indigo-400 mr-2"></i> Escrow
+                    </h3>
+                    <p class="text-gray-300 text-sm">
+                        Secure escrow payments for freelancers and clients on the blockchain. Work with confidence and
+                        get paid instantly.
+                    </p>
+                    <div class="mt-4 flex space-x-6">
+                        <a href="#" class="text-gray-400 hover:text-white">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white">
+                            <i class="fab fa-github"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white">
+                            <i class="fab fa-discord"></i>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-white text-sm font-semibold tracking-wider uppercase mb-4">Company</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-300 hover:text-white text-sm">About</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white text-sm">Blog</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white text-sm">Careers</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-white text-sm font-semibold tracking-wider uppercase mb-4">Legal</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-300 hover:text-white text-sm">Privacy</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white text-sm">Terms</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white text-sm">Cookie Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="mt-8 border-t border-gray-700 pt-8 flex justify-between">
+                <p class="text-gray-400 text-sm">
+                    &copy; 2025 Escrow All rights reserved.
+                </p>
+                <p class="text-gray-400 text-sm">
+                    Built for Shardeum Hackathon
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/5.7.1/ethers.umd.min.js"></script>
+
+    <script>
+        const App = {
+            provider: null,
+            signer: null,
+            contract: null,
+            account: null,
+            // IMPORTANT: Replace with your deployed contract address
+            contractAddress: "0x0abff0b6507686861c46485aea68fa8b5a8f6132", // Replace with actual address
+            // IMPORTANT: Replace with your contract's ABI
+            contractABI: [
+                {
+                    "anonymous": false,
+                    "inputs": [
+                        {
+                            "indexed": false,
+                            "internalType": "uint256",
+                            "name": "id",
+                            "type": "uint256"
+                        },
+                        {
+                            "indexed": false,
+                            "internalType": "address",
+                            "name": "freelancer",
+                            "type": "address"
+                        }
+                    ],
+                    "name": "JobCompleted",
+                    "type": "event"
+                },
+                {
+                    "anonymous": false,
+                    "inputs": [
+                        {
+                            "indexed": false,
+                            "internalType": "uint256",
+                            "name": "id",
+                            "type": "uint256"
+                        },
+                        {
+                            "indexed": false,
+                            "internalType": "address",
+                            "name": "client",
+                            "type": "address"
+                        },
+                        {
+                            "indexed": false,
+                            "internalType": "uint256",
+                            "name": "amount",
+                            "type": "uint256"
+                        },
+                        {
+                            "indexed": false,
+                            "internalType": "string",
+                            "name": "description",
+                            "type": "string"
+                        }
+                    ],
+                    "name": "JobCreated",
+                    "type": "event"
+                },
+                {
+                    "anonymous": false,
+                    "inputs": [
+                        {
+                            "indexed": false,
+                            "internalType": "uint256",
+                            "name": "id",
+                            "type": "uint256"
+                        },
+                        {
+                            "indexed": false,
+                            "internalType": "address",
+                            "name": "freelancer",
+                            "type": "address"
+                        },
+                        {
+                            "indexed": false,
+                            "internalType": "uint256",
+                            "name": "amount",
+                            "type": "uint256"
+                        }
+                    ],
+                    "name": "PaymentReleased",
+                    "type": "event"
+                },
+                {
+                    "inputs": [
+                        {
+                            "internalType": "uint256",
+                            "name": "_jobId",
+                            "type": "uint256"
+                        }
+                    ],
+                    "name": "completeJob",
+                    "outputs": [],
+                    "stateMutability": "nonpayable",
+                    "type": "function"
+                },
+                {
+                    "inputs": [
+                        {
+                            "internalType": "address payable",
+                            "name": "_freelancer",
+                            "type": "address"
+                        },
+                        {
+                            "internalType": "string",
+                            "name": "_description",
+                            "type": "string"
+                        }
+                    ],
+                    "name": "createJob",
+                    "outputs": [],
+                    "stateMutability": "payable",
+                    "type": "function"
+                },
+                {
+                    "inputs": [
+                        {
+                            "internalType": "uint256",
+                            "name": "_jobId",
+                            "type": "uint256"
+                        }
+                    ],
+                    "name": "releasePayment",
+                    "outputs": [],
+                    "stateMutability": "nonpayable",
+                    "type": "function"
+                },
+                {
+                    "inputs": [],
+                    "name": "jobCount",
+                    "outputs": [
+                        {
+                            "internalType": "uint256",
+                            "name": "",
+                            "type": "uint256"
+                        }
+                    ],
+                    "stateMutability": "view",
+                    "type": "function"
+                },
+                {
+                    "inputs": [
+                        {
+                            "internalType": "uint256",
+                            "name": "",
+                            "type": "uint256"
+                        }
+                    ],
+                    "name": "jobs",
+                    "outputs": [
+                        {
+                            "internalType": "uint256",
+                            "name": "id",
+                            "type": "uint256"
+                        },
+                        {
+                            "internalType": "address payable",
+                            "name": "client",
+                            "type": "address"
+                        },
+                        {
+                            "internalType": "address payable",
+                            "name": "freelancer",
+                            "type": "address"
+                        },
+                        {
+                            "internalType": "uint256",
+                            "name": "amount",
+                            "type": "uint256"
+                        },
+                        {
+                            "internalType": "string",
+                            "name": "description",
+                            "type": "string"
+                        },
+                        {
+                            "internalType": "bool",
+                            "name": "completed",
+                            "type": "bool"
+                        },
+                        {
+                            "internalType": "bool",
+                            "name": "paid",
+                            "type": "bool"
+                        }
+                    ],
+                    "stateMutability": "view",
+                    "type": "function"
+                }
+            ],
+            // dealStatusMap is no longer used with the new ABI. Status is derived from job booleans.
+
+            init: function () {
+                document.querySelector('[aria-controls="mobile-menu"]').addEventListener('click', () => {
+                    document.getElementById('mobile-menu').classList.toggle('hidden');
+                });
+
+                document.getElementById('connectWallet').addEventListener('click', this.connectWallet.bind(this));
+                document.getElementById('createDealForm').addEventListener('submit', this.createJob.bind(this));
+                // The "Fund Deal" form is obsolete with the new contract, as funding happens at creation.
+                document.getElementById('checkDealForm').addEventListener('submit', this.checkDeal.bind(this));
+                document.getElementById('completeBtn').addEventListener('click', this.completeJobAction.bind(this));
+                document.getElementById('releaseBtn').addEventListener('click', this.releasePaymentAction.bind(this));
+            },
+
+            connectWallet: async function () {
+                if (typeof window.ethereum !== 'undefined') {
+                    try {
+                        this.provider = new ethers.providers.Web3Provider(window.ethereum, "any");
+
+                        // Request accounts
+                        await this.provider.send("eth_requestAccounts", []);
+                        this.signer = this.provider.getSigner();
+                        this.account = await this.signer.getAddress();
+
+                        // OPTIONAL: Force wallet to switch to Shardeum
+                        const chainId = "0x1F92"; // example: Shardeum Liberty chainId (replace with actual)
+                        try {
+                            await window.ethereum.request({
+                                method: "wallet_switchEthereumChain",
+                                params: [{ chainId }]
+                            });
+                        } catch (switchError) {
+                            console.error("Please switch to correct chain", switchError);
+                        }
+
+                        // Initialize contract
+                        this.contract = new ethers.Contract(this.contractAddress, this.contractABI, this.signer);
+
+                        // Update UI
+                        const connectBtn = document.getElementById('connectWallet');
+                        connectBtn.innerHTML = `<i class="fab fa-ethereum mr-2"></i> ${this.account.substring(0, 6)}...${this.account.slice(-4)}`;
+
+                        this.showNotification('Wallet connected successfully!');
+                    } catch (error) {
+                        console.error("Wallet connection failed:", error);
+                        this.showNotification(`Wallet connection failed: ${error.message}`, true);
+                    }
+                } else {
+                    this.showNotification('MetaMask is not installed. Please install it to use this dApp.', true);
+                }
+            },
+
+
+            checkConnection: function () {
+                if (!this.signer) {
+                    this.showNotification('Please connect your wallet first.', true);
+                    return false;
+                }
+                return true;
+            },
+
+            createJob: async function (e) {
+                e.preventDefault();
+                if (!this.checkConnection()) return;
+
+                const freelancer = document.getElementById('freelancerAddress').value;
+                const amount = document.getElementById('amount').value;
+                const description = document.getElementById('description').value;
+
+                if (!freelancer || !amount || !description) {
+                    this.showNotification('Please fill all required fields.', true);
+                    return;
+                }
+
+                try {
+                    const amountInWei = ethers.utils.parseEther(amount);
+
+                    this.showNotification('Please confirm the transaction in your wallet to create the job...');
+                    // The new contract's createJob function is payable and takes the amount as value.
+                    const tx = await this.contract.createJob(freelancer, description, { value: amountInWei });
+
+                    this.showNotification('Waiting for transaction to be confirmed...');
+                    const receipt = await tx.wait();
+
+                    // Find the JobCreated event in the transaction receipt to get the new Job ID
+                    const jobCreatedEvent = receipt.events?.find(e => e.event === 'JobCreated');
+
+                    if (jobCreatedEvent) {
+                        const jobId = jobCreatedEvent.args.id;
+                        this.showNotification(`Job created successfully! Your Job ID is: ${jobId.toString()}`);
+
+                        // For better UX, we can auto-populate the "Check Deal" form with the new ID
+                        document.getElementById('checkDealId').value = jobId.toString();
+                        document.getElementById('createDealForm').reset();
+                    } else {
+                        this.showNotification('Job created, but could not retrieve the Job ID from the transaction receipt.', true);
+                    }
+                } catch (error) {
+                    console.error(error);
+                    this.showNotification(`Error creating job: ${error.message}`, true);
+                }
+            },
+
+            completeJobAction: async function () {
+                if (!this.checkConnection()) return;
+                const dealId = document.getElementById('manageDealId').value;
+                if (!dealId) {
+                    this.showNotification('Please enter a Deal ID.', true);
+                    return;
+                }
+
+                try {
+                    this.showNotification(`Marking job ${dealId} as complete...`);
+                    const tx = await this.contract.completeJob(dealId);
+                    await tx.wait();
+                    this.showNotification(`Job ${dealId} marked as complete! The client can now release the payment.`);
+                } catch (error) {
+                    console.error(error);
+                    this.showNotification(`Error completing job: ${error.message}`, true);
+                }
+            },
+
+            releasePaymentAction: async function () {
+                if (!this.checkConnection()) return;
+                const dealId = document.getElementById('manageDealId').value;
+                if (!dealId) {
+                    this.showNotification('Please enter a Deal ID.', true);
+                    return;
+                }
+                try {
+                    this.showNotification(`Processing payment release for job ${dealId}...`);
+                    const tx = await this.contract.releasePayment(dealId);
+                    await tx.wait();
+                    this.showNotification(`Job ${dealId} payment released successfully!`);
+                } catch (error) {
+                    console.error(error);
+                    this.showNotification(`Error releasing payment: ${error.message}`, true);
+                }
+            },
+
+            checkDeal: async function (e) {
+                e.preventDefault();
+                if (!this.checkConnection()) return;
+
+                const dealId = document.getElementById('checkDealId').value;
+                if (!dealId) {
+                    this.showNotification('Please enter a Deal ID.', true);
+                    return;
+                }
+
+                try {
+                    // The new ABI uses a public mapping 'jobs' instead of a 'getDeal' function.
+                    const job = await this.contract.jobs(dealId);
+                    this.updateJobUI(job);
+                } catch (error) {
+                    console.error(error);
+                    this.showNotification(`Error fetching deal: ${error.message}`, true);
+                    document.getElementById('dealStatus').classList.add('hidden');
+                }
+            },
+
+            updateJobUI: function (job) {
+                let statusText = 'Unknown';
+                if (job.paid) {
+                    statusText = 'Paid';
+                } else if (job.completed) {
+                    statusText = 'Completed (Ready for Payment)';
+                } else if (job.amount > 0) {
+                    statusText = 'Active';
+                }
+
+                document.getElementById('dealStatusValue').textContent = statusText;
+                document.getElementById('dealAmountValue').textContent = `${ethers.utils.formatEther(job.amount)} SHM`;
+                document.getElementById('dealClientValue').textContent = job.client;
+                document.getElementById('dealFreelancerValue').textContent = job.freelancer;
+                // The new contract does not have a deadline.
+                document.getElementById('dealDeadlineValue').textContent = 'N/A';
+                document.getElementById('dealDescriptionValue').textContent = job.description;
+                document.getElementById('dealStatus').classList.remove('hidden');
+            },
+
+            showNotification: function (message, isError = false) {
+                // A simple alert, can be replaced with a more sophisticated toast notification library
+                console.log(message);
+                alert(message);
+            }
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            App.init();
+        });
+    </script>
+</body>
+
+</html>
